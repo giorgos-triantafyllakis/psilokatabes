@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Clues</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400;0,600&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --warm-white: #fef9f3;
+            --night-deep: #0a0e1a;
+            --night-warm: #1a1108;
+            --text-shadow: 0 2px 20px rgba(0, 0, 0, 0.9);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            background: var(--night-deep);
+        }
+
+        .scene {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .scene svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .container {
+            text-align: center;
+            padding: 3rem 2rem 4rem;
+            position: relative;
+            z-index: 1;
+            max-width: 640px;
+            width: 90%;
+        }
+
+        .whisper {
+            font-style: italic;
+            font-weight: 400;
+            font-size: clamp(1.2rem, 3vw, 1.7rem);
+            color: var(--warm-white);
+            letter-spacing: 0.04em;
+            line-height: 1.7;
+            text-shadow: var(--text-shadow);
+            background: rgba(10, 8, 4, 0.35);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem 2rem;
+            backdrop-filter: blur(4px);
+            animation: fadeIn 2.5s ease-out 0.3s both;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 2rem;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            color: rgba(254, 249, 243, 0.6);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            animation: fadeIn 2.5s ease-out 0.8s both;
+        }
+
+        .back:hover {
+            color: var(--gold);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .twinkle {
+            animation: twinkle 4s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.9; }
+            50% { opacity: 0.3; }
+        }
+
+        .drift {
+            animation: drift 14s ease-in-out infinite;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(14px, -10px); }
+        }
+
+        .ripple {
+            animation: ripple 6s ease-in-out infinite;
+        }
+
+        @keyframes ripple {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.9; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scene">
+        <svg viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#070a14"/>
+                    <stop offset="55%" stop-color="#141326"/>
+                    <stop offset="100%" stop-color="#241708"/>
+                </linearGradient>
+                <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1c1710"/>
+                    <stop offset="100%" stop-color="#05060a"/>
+                </linearGradient>
+                <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fdf6e3" stop-opacity="0.9"/>
+                    <stop offset="40%" stop-color="#d4af37" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="reflection" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f5e6b8" stop-opacity="0.55"/>
+                    <stop offset="100%" stop-color="#f5e6b8" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Sky -->
+            <rect x="0" y="0" width="1000" height="620" fill="url(#sky)"/>
+
+            <!-- Stars -->
+            <g fill="#fef9f3">
+                <circle class="twinkle" cx="120" cy="70" r="1.6" style="animation-delay:0s"/>
+                <circle class="twinkle" cx="210" cy="140" r="1.1" style="animation-delay:1s"/>
+                <circle class="twinkle" cx="340" cy="60" r="1.4" style="animation-delay:2s"/>
+                <circle class="twinkle" cx="60" cy="220" r="1.2" style="animation-delay:0.5s"/>
+                <circle class="twinkle" cx="470" cy="110" r="1.3" style="animation-delay:1.5s"/>
+                <circle class="twinkle" cx="600" cy="55" r="1.1" style="animation-delay:2.5s"/>
+                <circle class="twinkle" cx="850" cy="90" r="1.5" style="animation-delay:0.8s"/>
+                <circle class="twinkle" cx="930" cy="160" r="1.2" style="animation-delay:1.8s"/>
+                <circle class="twinkle" cx="760" cy="200" r="1" style="animation-delay:3s"/>
+                <circle class="twinkle" cx="30" cy="120" r="1" style="animation-delay:2.2s"/>
+                <circle class="twinkle" cx="960" cy="260" r="1.3" style="animation-delay:1.2s"/>
+                <circle class="twinkle" cx="400" cy="180" r="0.9" style="animation-delay:0.3s"/>
+            </g>
+
+            <!-- Moon with glow -->
+            <circle cx="760" cy="150" r="130" fill="url(#moonGlow)"/>
+            <circle cx="760" cy="150" r="46" fill="#fdf6e3"/>
+            <circle cx="778" cy="138" r="46" fill="url(#sky)" opacity="0.9"/>
+
+            <!-- Hot air balloon, drifting above the far shore -->
+            <g class="drift" transform="translate(0,0)">
+                <line x1="270" y1="255" x2="255" y2="305" stroke="#8a6a2f" stroke-width="1.2"/>
+                <line x1="300" y1="255" x2="295" y2="305" stroke="#8a6a2f" stroke-width="1.2"/>
+                <line x1="330" y1="255" x2="335" y2="305" stroke="#8a6a2f" stroke-width="1.2"/>
+                <rect x="270" y="303" width="60" height="26" rx="3" fill="#1a1108" stroke="#8a6a2f" stroke-width="1.2"/>
+                <path d="M 300 130
+                         C 250 130, 235 200, 255 250
+                         C 265 270, 335 270, 345 250
+                         C 365 200, 350 130, 300 130 Z"
+                      fill="#241708" stroke="#d4af37" stroke-width="1.3" opacity="0.88"/>
+                <path d="M 270 165 C 280 210, 320 210, 330 165" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.5"/>
+                <path d="M 300 132 L 300 252" stroke="#d4af37" stroke-width="1" opacity="0.4"/>
+            </g>
+
+            <!-- Distant tree line -->
+            <path d="M0,335
+                     L40,318 L75,332 L110,308 L150,330 L190,312 L230,334
+                     L270,316 L310,332 L350,310 L400,333 L450,314 L500,331
+                     L560,309 L610,333 L660,313 L710,332 L760,315 L810,333
+                     L860,312 L910,331 L960,317 L1000,330
+                     L1000,340 L0,340 Z"
+                  fill="#050403"/>
+
+            <!-- Lake -->
+            <rect x="0" y="335" width="1000" height="285" fill="url(#water)"/>
+
+            <!-- Moon reflection on the water -->
+            <ellipse class="ripple" cx="740" cy="400" rx="34" ry="12" fill="url(#reflection)"/>
+            <ellipse class="ripple" cx="735" cy="440" rx="46" ry="10" fill="url(#reflection)" style="animation-delay:1s"/>
+            <ellipse class="ripple" cx="745" cy="480" rx="58" ry="9" fill="url(#reflection)" style="animation-delay:2s"/>
+            <ellipse class="ripple" cx="738" cy="525" rx="70" ry="8" fill="url(#reflection)" style="animation-delay:0.5s"/>
+
+            <!-- Gentle ripples across the lake -->
+            <g stroke="#3a2f1a" stroke-width="1" fill="none" opacity="0.35">
+                <path class="ripple" d="M0,370 Q50,365 100,370 T200,370 T300,370 T400,370 T500,370 T600,370 T700,370 T800,370 T900,370 T1000,370"/>
+                <path class="ripple" d="M0,420 Q60,414 120,420 T240,420 T360,420 T480,420 T600,420 T720,420 T840,420 T960,420" style="animation-delay:1.5s"/>
+                <path class="ripple" d="M0,470 Q70,463 140,470 T280,470 T420,470 T560,470 T700,470 T840,470 T980,470" style="animation-delay:3s"/>
+                <path class="ripple" d="M0,530 Q80,522 160,530 T320,530 T480,530 T640,530 T800,530 T960,530" style="animation-delay:2s"/>
+            </g>
+
+            <!-- Foliage silhouette, lower left, with a ringed tail curling out -->
+            <g>
+                <path d="M-20,620 L-20,470
+                         C 20,440 60,455 75,430
+                         C 90,405 130,415 150,395
+                         C 170,375 210,385 225,360
+                         C 240,340 260,345 260,380
+                         L 260,620 Z"
+                      fill="#04120a"/>
+                <path d="M-20,620 L-20,510
+                         C 30,495 55,520 90,500
+                         C 120,483 150,505 180,490
+                         C 205,478 220,495 220,520
+                         L 220,620 Z"
+                      fill="#071a10" opacity="0.9"/>
+
+                <!-- Ringed tail curling up from behind the leaves -->
+                <path d="M 165 470
+                         C 140 440, 150 395, 190 375
+                         C 225 358, 250 380, 235 405
+                         C 222 427, 195 418, 202 398"
+                      fill="none" stroke="#d4af37" stroke-width="16" stroke-linecap="round"
+                      stroke-dasharray="16 14" opacity="0.92"/>
+                <path d="M 165 470
+                         C 140 440, 150 395, 190 375
+                         C 225 358, 250 380, 235 405
+                         C 222 427, 195 418, 202 398"
+                      fill="none" stroke="#0a0704" stroke-width="16" stroke-linecap="round"
+                      stroke-dasharray="2 27.7" opacity="0.95"/>
+
+                <!-- Two small curious eyes among the leaves -->
+                <circle cx="120" cy="500" r="4.5" fill="#f5e6b8" opacity="0.9"/>
+                <circle cx="138" cy="497" r="4.5" fill="#f5e6b8" opacity="0.9"/>
+                <circle cx="120" cy="500" r="1.6" fill="#0a0704"/>
+                <circle cx="138" cy="497" r="1.6" fill="#0a0704"/>
+            </g>
+        </svg>
+    </div>
+
+    <div class="container">
+        <p class="whisper">
+            Where the water goes still,<br>
+            where something rises without wings,<br>
+            where a curious tail waits in the leaves —<br>
+            that is where I'll be.
+        </p>
+        <a href="index.html" class="back">← Back</a>
+    </div>
+
+</body>
+</html>

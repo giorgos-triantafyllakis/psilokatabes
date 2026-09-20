@@ -191,6 +191,29 @@
             letter-spacing: 0.05em;
         }
 
+        .reveal-button {
+            display: inline-block;
+            margin-top: 2.5rem;
+            padding: 0.9rem 2.6rem;
+            font-family: 'Cinzel', serif;
+            font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+            font-weight: 600;
+            color: var(--gold);
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            border-radius: 4px;
+            text-decoration: none;
+            letter-spacing: 0.15em;
+            transition: background 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.15);
+        }
+
+        .reveal-button:hover {
+            background: rgba(212, 175, 55, 0.2);
+            box-shadow: 0 0 28px rgba(212, 175, 55, 0.35);
+            transform: translateY(-2px);
+        }
+
         /* Fade in animation */
         @keyframes fadeIn {
             from {
@@ -259,12 +282,13 @@
             <p class="message-text">
                 Prepare yourself!
             </p>
+            <a href="hints.html" class="reveal-button">Reveal Your Clues</a>
         </div>
     </div>
 
     <script>
-        // Target date: May 2, 2026 at 24:00 GMT+2 (Eastern European Time)
-        const targetDate = new Date('2026-05-03T00:00:00+02:00');
+        // Target date: Saturday, September 26, 2026 at 07:00 Greece time (EEST, UTC+3)
+        const targetDate = new Date('2026-09-26T07:00:00+03:00');
 
         // Create floating particles
         function createParticles() {
