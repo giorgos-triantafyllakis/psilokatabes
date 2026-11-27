@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Countdown</title>
+    <title>Επιχείρηση Ασημένιο Πηρούνι</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
@@ -169,6 +169,19 @@
             text-shadow: var(--text-shadow);
         }
 
+        .mission-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.4rem, 4vw, 2.6rem);
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 0.12em;
+            text-shadow:
+                0 0 20px rgba(212, 175, 55, 0.5),
+                0 4px 20px rgba(0, 0, 0, 0.8);
+            margin-bottom: 1rem;
+            animation: fadeIn 2s ease-out 0.2s both;
+        }
+
         /* Message section */
         .message {
             margin-top: 4rem;
@@ -189,29 +202,6 @@
             border: 1px solid rgba(212, 175, 55, 0.2);
             backdrop-filter: blur(5px);
             letter-spacing: 0.05em;
-        }
-
-        .reveal-button {
-            display: inline-block;
-            margin-top: 2.5rem;
-            padding: 0.9rem 2.6rem;
-            font-family: 'Cinzel', serif;
-            font-size: clamp(0.95rem, 1.8vw, 1.2rem);
-            font-weight: 600;
-            color: var(--gold);
-            background: rgba(212, 175, 55, 0.08);
-            border: 1px solid rgba(212, 175, 55, 0.6);
-            border-radius: 4px;
-            text-decoration: none;
-            letter-spacing: 0.15em;
-            transition: background 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
-            box-shadow: 0 0 18px rgba(212, 175, 55, 0.15);
-        }
-
-        .reveal-button:hover {
-            background: rgba(212, 175, 55, 0.2);
-            box-shadow: 0 0 28px rgba(212, 175, 55, 0.35);
-            transform: translateY(-2px);
         }
 
         /* Fade in animation */
@@ -259,6 +249,7 @@
     <div class="overlay"></div>
 
     <div class="container">
+        <h1 class="mission-title">Επιχείρηση Ασημένιο Πηρούνι</h1>
         <div class="countdown">
             <div class="time-unit">
                 <span class="number" id="days">00</span>
@@ -282,13 +273,12 @@
             <p class="message-text">
                 Prepare yourself!
             </p>
-            <a href="hints.html" class="reveal-button">Reveal Your Clues</a>
         </div>
     </div>
 
     <script>
-        // Target date: Saturday, September 26, 2026 at 07:00 Greece time (EEST, UTC+3)
-        const targetDate = new Date('2026-09-26T07:00:00+03:00');
+        // Target date: December 6, 2026 at 22:00 Greece time (EET, UTC+2)
+        const targetDate = new Date('2026-12-06T22:00:00+02:00');
 
         // Create floating particles
         function createParticles() {
