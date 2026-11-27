@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Επιχείρηση Ασημένιο Πηρούνι</title>
+    <title>Aborted, ΕΥΓΕ</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
@@ -81,6 +81,56 @@
             }
             100% {
                 transform: translateY(-100vh) translateX(100px) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Party confetti */
+        .confetti {
+            position: fixed;
+            top: -5vh;
+            width: 10px;
+            height: 10px;
+            opacity: 0.95;
+            pointer-events: none;
+            z-index: 0;
+            animation: confetti-fall linear infinite;
+        }
+
+        .confetti.circle {
+            border-radius: 50%;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(115vh) rotate(540deg);
+                opacity: 0.85;
+            }
+        }
+
+        .burst {
+            position: fixed;
+            font-size: 1.8rem;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0;
+            animation: burst-rise 4.5s ease-out infinite;
+        }
+
+        @keyframes burst-rise {
+            0% {
+                transform: translateY(0) scale(0.6);
+                opacity: 0;
+            }
+            15% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-70vh) scale(1.1);
                 opacity: 0;
             }
         }
@@ -249,7 +299,7 @@
     <div class="overlay"></div>
 
     <div class="container">
-        <h1 class="mission-title">Επιχείρηση Ασημένιο Πηρούνι</h1>
+        <h1 class="mission-title">Aborted, ΕΥΓΕ</h1>
         <div class="countdown">
             <div class="time-unit">
                 <span class="number" id="days">00</span>
@@ -277,8 +327,8 @@
     </div>
 
     <script>
-        // Target date: December 6, 2026 at 22:00 Greece time (EET, UTC+2)
-        const targetDate = new Date('2026-12-06T22:00:00+02:00');
+        // Mission aborted - clock held at 00:00:00:00
+        const targetDate = new Date('2000-01-01T00:00:00+02:00');
 
         // Create floating particles
         function createParticles() {
@@ -293,6 +343,41 @@
         }
 
         createParticles();
+
+        // Party confetti
+        function createConfetti() {
+            const colors = ['#d4af37', '#fef9f3', '#e8998d', '#6fae8f', '#f2c94c'];
+            for (let i = 0; i < 70; i++) {
+                const piece = document.createElement('div');
+                const isCircle = Math.random() > 0.5;
+                piece.className = 'confetti' + (isCircle ? ' circle' : '');
+                piece.style.left = Math.random() * 100 + 'vw';
+                piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                const size = 6 + Math.random() * 8;
+                piece.style.width = size + 'px';
+                piece.style.height = (isCircle ? size : size * 1.6) + 'px';
+                piece.style.animationDelay = (Math.random() * 6) + 's';
+                piece.style.animationDuration = (3.5 + Math.random() * 3.5) + 's';
+                document.body.appendChild(piece);
+            }
+        }
+
+        // Occasional festive bursts
+        function createBursts() {
+            const emojis = ['🎉', '🎊', '✨'];
+            for (let i = 0; i < 10; i++) {
+                const burst = document.createElement('div');
+                burst.className = 'burst';
+                burst.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                burst.style.left = (5 + Math.random() * 90) + 'vw';
+                burst.style.top = (40 + Math.random() * 50) + 'vh';
+                burst.style.animationDelay = (Math.random() * 6) + 's';
+                document.body.appendChild(burst);
+            }
+        }
+
+        createConfetti();
+        createBursts();
 
         function updateCountdown() {
             const now = new Date();
